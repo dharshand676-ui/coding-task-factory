@@ -1,0 +1,252 @@
+{
+  "by_difficulty": {
+    "easy": 7,
+    "hard": 1
+  },
+  "by_type": {
+    "feature_addition": 1,
+    "feature_removal": 7
+  },
+  "counts": {
+    "accepted": 8,
+    "planned": 9,
+    "rejected": 1,
+    "unbuildable": 0,
+    "validated": 9
+  },
+  "distinct_files": 3,
+  "diversity_score": 0.868,
+  "flaky_rate_accepted": 0.0,
+  "funnel": [
+    [
+      "planned",
+      9
+    ],
+    [
+      "buildable",
+      9
+    ],
+    [
+      "sandbox_safety",
+      9
+    ],
+    [
+      "fail_to_pass",
+      9
+    ],
+    [
+      "pass_to_pass",
+      9
+    ],
+    [
+      "determinism",
+      9
+    ],
+    [
+      "leak_check",
+      9
+    ],
+    [
+      "spec_alignment",
+      9
+    ],
+    [
+      "anti_trivial",
+      9
+    ],
+    [
+      "alt_solution",
+      9
+    ],
+    [
+      "mutation",
+      8
+    ]
+  ],
+  "llm": false,
+  "manifest_hash": "0883f2cfc2f845a1",
+  "mean_mutation_score": 0.975,
+  "rejected": [
+    {
+      "gate": "mutation",
+      "label": "rm:chunk",
+      "type": "feature_removal",
+      "why": "mutation score 0.667 < 0.7 (4/6 killed); e.g. survivor ['chunk: integer constant: `0`']"
+    }
+  ],
+  "repo": "textkit",
+  "repo_hash": "e3c5f530",
+  "scatter": [
+    {
+      "id": "textkit-add-parse-duration-b763c6",
+      "type": "feature_addition",
+      "x": 0.0,
+      "y": 0.933
+    },
+    {
+      "id": "textkit-rm-slugify-d3a45f",
+      "type": "feature_removal",
+      "x": 0.915,
+      "y": 0.886
+    },
+    {
+      "id": "textkit-rm-rolling-window-7cde50",
+      "type": "feature_removal",
+      "x": 0.871,
+      "y": 0.829
+    },
+    {
+      "id": "textkit-rm-unique-ordered-2c845e",
+      "type": "feature_removal",
+      "x": 0.883,
+      "y": 0.84
+    },
+    {
+      "id": "textkit-rm-truncate-words-c2bb87",
+      "type": "feature_removal",
+      "x": 0.853,
+      "y": 0.889
+    },
+    {
+      "id": "textkit-rm-word-frequencies-31b4b6",
+      "type": "feature_removal",
+      "x": 0.902,
+      "y": 0.84
+    },
+    {
+      "id": "textkit-rm-flatten-25362e",
+      "type": "feature_removal",
+      "x": 0.933,
+      "y": 0.0
+    },
+    {
+      "id": "textkit-rm-snake-to-camel-17b8bd",
+      "type": "feature_removal",
+      "x": 0.885,
+      "y": 0.889
+    }
+  ],
+  "seconds": 67.2,
+  "seed": 1337,
+  "tasks": [
+    {
+      "alignment": 1.0,
+      "content_hash": "b763c6d96cb5435f",
+      "difficulty": "hard",
+      "difficulty_score": 0.811,
+      "f2p": 14,
+      "file": "textkit/durations.py",
+      "hidden": 11,
+      "id": "textkit-add-parse-duration-b763c6",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "parse_duration",
+      "type": "feature_addition"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "d3a45f5c5b0650b3",
+      "difficulty": "easy",
+      "difficulty_score": 0.199,
+      "f2p": 7,
+      "file": "textkit/strings.py",
+      "hidden": 3,
+      "id": "textkit-rm-slugify-d3a45f",
+      "leak": 0.0,
+      "mutation": 0.8,
+      "target": "slugify",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "7cde508c296b3181",
+      "difficulty": "easy",
+      "difficulty_score": 0.186,
+      "f2p": 4,
+      "file": "textkit/sequences.py",
+      "hidden": 2,
+      "id": "textkit-rm-rolling-window-7cde50",
+      "leak": 0.024,
+      "mutation": 1.0,
+      "target": "rolling_window",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "2c845eb6c2ccd4ca",
+      "difficulty": "easy",
+      "difficulty_score": 0.176,
+      "f2p": 2,
+      "file": "textkit/sequences.py",
+      "hidden": 1,
+      "id": "textkit-rm-unique-ordered-2c845e",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "unique_ordered",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "c2bb8704fd397df0",
+      "difficulty": "easy",
+      "difficulty_score": 0.223,
+      "f2p": 5,
+      "file": "textkit/strings.py",
+      "hidden": 2,
+      "id": "textkit-rm-truncate-words-c2bb87",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "truncate_words",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "31b4b63d96e566b2",
+      "difficulty": "easy",
+      "difficulty_score": 0.145,
+      "f2p": 3,
+      "file": "textkit/strings.py",
+      "hidden": 1,
+      "id": "textkit-rm-word-frequencies-31b4b6",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "word_frequencies",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "25362e44cbf14819",
+      "difficulty": "easy",
+      "difficulty_score": 0.241,
+      "f2p": 4,
+      "file": "textkit/sequences.py",
+      "hidden": 2,
+      "id": "textkit-rm-flatten-25362e",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "flatten",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "17b8bd2e1c529e81",
+      "difficulty": "easy",
+      "difficulty_score": 0.237,
+      "f2p": 3,
+      "file": "textkit/strings.py",
+      "hidden": 1,
+      "id": "textkit-rm-snake-to-camel-17b8bd",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "snake_to_camel",
+      "type": "feature_removal"
+    }
+  ],
+  "thresholds": {
+    "alignment": 0.6,
+    "determinism_runs": 5,
+    "leak": 0.2,
+    "mutants": 12,
+    "mutation": 0.7
+  }
+}

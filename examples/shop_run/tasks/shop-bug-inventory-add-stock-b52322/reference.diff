@@ -1,0 +1,11 @@
+--- a/shop/inventory.py
++++ b/shop/inventory.py
+@@ -11,7 +11,7 @@
+         """Increase the stock of a SKU by qty units; qty must be positive."""
+         if qty <= 0:
+             raise ValueError('qty must be positive')
+-        self._stock[sku] = self._stock.get(sku, 1) + qty
++        self._stock[sku] = self._stock.get(sku, 0) + qty
+ 
+     def available(self, sku):
+         """Return stock minus reserved units for a SKU (0 for unknown SKUs)."""

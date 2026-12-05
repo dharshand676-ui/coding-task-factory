@@ -1,0 +1,17 @@
+--- a/textkit/sequences.py
++++ b/textkit/sequences.py
+@@ -7,7 +7,13 @@
+ 
+ def flatten(nested, depth=1):
+     """Flatten nested lists and tuples by depth levels; a negative depth flattens completely."""
+-    raise NotImplementedError("TODO: implement flatten")
++    result = []
++    for item in nested:
++        if isinstance(item, (list, tuple)) and depth != 0:
++            result.extend(flatten(item, depth - 1))
++        else:
++            result.append(item)
++    return result
+ 
+ 
+ def unique_ordered(items):

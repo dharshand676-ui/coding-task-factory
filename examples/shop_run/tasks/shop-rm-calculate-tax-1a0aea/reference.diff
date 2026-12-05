@@ -1,0 +1,16 @@
+--- a/shop/pricing.py
++++ b/shop/pricing.py
+@@ -11,7 +11,12 @@
+ 
+ def calculate_tax(amount_cents: int, rate: float, inclusive: bool = False) -> int:
+     """Return the tax in cents for an amount. If inclusive, the amount already contains tax and the tax part is extracted; otherwise tax is added on top. Rounded half up."""
+-    raise NotImplementedError("TODO: implement calculate_tax")
++    if rate < 0:
++        raise ValueError("rate must not be negative")
++    if inclusive:
++        net = amount_cents / (1 + rate)
++        return amount_cents - int(net + 0.5)
++    return int(amount_cents * rate + 0.5)
+ 
+ 
+ def shipping_cost(weight_kg: float, express: bool = False) -> int:

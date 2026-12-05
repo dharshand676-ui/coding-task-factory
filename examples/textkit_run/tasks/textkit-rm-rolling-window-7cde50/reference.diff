@@ -1,0 +1,10 @@
+--- a/textkit/sequences.py
++++ b/textkit/sequences.py
+@@ -29,4 +29,6 @@
+ 
+ def rolling_window(seq, size):
+     """Return all consecutive windows of the given size as lists; size must be positive and larger sequences than size yield nothing."""
+-    raise NotImplementedError("TODO: implement rolling_window")
++    if size <= 0:
++        raise ValueError("size must be positive")
++    return [list(seq[i:i + size]) for i in range(len(seq) - size + 1)]

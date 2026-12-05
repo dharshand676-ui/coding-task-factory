@@ -1,0 +1,56 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -19,6 +19,10 @@
+     expires_on: Optional[date] = None
+ 
+ 
++def _normalize(code):
++    return code.strip().upper()
++
++
+ class DiscountRegistry:
+     def __init__(self):
+         self._codes = {}
+@@ -26,12 +30,39 @@
+ 
+     def register(self, discount):
+         """Register a discount code (see the task requirements)."""
+-        raise NotImplementedError("TODO: implement DiscountRegistry.register")
++        key = _normalize(discount.code)
++        if not key:
++            raise ValueError("code must not be empty")
++        has_percent = discount.percent > 0
++        has_fixed = discount.fixed_cents > 0
++        if has_percent == has_fixed:
++            raise ValueError("exactly one of percent or fixed_cents is required")
++        if discount.percent > 100:
++            raise ValueError("percent must not exceed 100")
++        if key in self._codes:
++            raise ValueError("duplicate code")
++        self._codes[key] = discount
++        self._uses[key] = 0
+ 
+     def apply(self, code, subtotal_cents, today):
+         """Apply a code to a subtotal and return the new subtotal in cents."""
+-        raise NotImplementedError("TODO: implement DiscountRegistry.apply")
++        key = _normalize(code)
++        discount = self._codes.get(key)
++        if discount is None:
++            raise DiscountError("unknown discount code")
++        if discount.expires_on is not None and today > discount.expires_on:
++            raise DiscountError("discount code expired")
++        if subtotal_cents < discount.min_subtotal_cents:
++            raise DiscountError("minimum subtotal not met")
++        if discount.max_uses is not None and self._uses[key] >= discount.max_uses:
++            raise DiscountError("usage limit reached")
++        if discount.percent > 0:
++            result = apply_percentage(subtotal_cents, discount.percent)
++        else:
++            result = subtotal_cents - discount.fixed_cents
++        self._uses[key] += 1
++        return max(result, 0)
+ 
+     def uses(self, code):
+         """Return how many times a code has been successfully applied."""
+-        raise NotImplementedError("TODO: implement DiscountRegistry.uses")
++        return self._uses.get(_normalize(code), 0)

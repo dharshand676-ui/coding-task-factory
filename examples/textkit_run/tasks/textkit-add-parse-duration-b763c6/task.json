@@ -1,0 +1,170 @@
+{
+  "content_hash": "b763c6d96cb5435f",
+  "difficulty": {
+    "features": {
+      "complexity": 10,
+      "loc": 27,
+      "mutation_sites": 19,
+      "n_tests": 14
+    },
+    "label": "hard",
+    "score": 0.811
+  },
+  "evaluator_notes": {
+    "feature_id": "duration-parsing"
+  },
+  "hidden_test_files": [
+    "tests/test_durations_hidden.py"
+  ],
+  "interface": "def parse_duration(text: str) -> int\ndef format_duration(seconds: int) -> str",
+  "reference_files": [
+    "textkit/durations.py"
+  ],
+  "repo": "textkit",
+  "repo_snapshot": "e3c5f530",
+  "requirements": [
+    "`parse_duration(text)` supports the units `d` (86400 s), `h` (3600 s), `m` (60 s) and `s` (1 s), in any order, case-insensitive, with optional whitespace between parts, e.g. `1h 30m` is 5400.",
+    "`parse_duration` raises `ValueError` for an empty or blank string, for text that is not made only of number+unit parts (including a bare number), and for a unit that appears more than once.",
+    "`format_duration(seconds)` returns the compact form using the largest units first, such as `1h30m` or `2d4s`, omitting zero-valued units.",
+    "`format_duration(0)` returns `0s` and a negative number of seconds raises `ValueError`."
+  ],
+  "schema_version": 1,
+  "seed": 1337,
+  "targets": [
+    {
+      "file": "textkit/durations.py",
+      "qualnames": [
+        "parse_duration",
+        "format_duration"
+      ]
+    }
+  ],
+  "task_id": "textkit-add-parse-duration-b763c6",
+  "tests": {
+    "fail_to_pass_hidden": [
+      "tests.test_durations_hidden.test_format_negative_rejected",
+      "tests.test_durations_hidden.test_format_omits_zero_units_and_uses_days",
+      "tests.test_durations_hidden.test_format_roundtrip",
+      "tests.test_durations_hidden.test_format_zero_is_zero_seconds",
+      "tests.test_durations_hidden.test_parse_accepts_units_in_any_order",
+      "tests.test_durations_hidden.test_parse_days_and_all_units",
+      "tests.test_durations_hidden.test_parse_is_case_insensitive_and_allows_whitespace",
+      "tests.test_durations_hidden.test_parse_rejects_bare_number_and_garbage",
+      "tests.test_durations_hidden.test_parse_rejects_duplicate_units",
+      "tests.test_durations_hidden.test_parse_rejects_empty_and_blank",
+      "tests.test_durations_hidden.test_parse_zero_values_allowed"
+    ],
+    "fail_to_pass_visible": [
+      "tests.test_durations_visible.test_format_combined_units",
+      "tests.test_durations_visible.test_parse_combined_units",
+      "tests.test_durations_visible.test_parse_simple_units"
+    ],
+    "pass_to_pass": [
+      "tests.test_sequences.test_chunk_even_and_uneven",
+      "tests.test_sequences.test_chunk_larger_than_input_and_empty",
+      "tests.test_sequences.test_chunk_rejects_bad_size",
+      "tests.test_sequences.test_chunk_works_on_strings_and_tuples",
+      "tests.test_sequences.test_flatten_depth_levels",
+      "tests.test_sequences.test_flatten_does_not_split_strings",
+      "tests.test_sequences.test_flatten_negative_depth_is_full",
+      "tests.test_sequences.test_flatten_one_level_by_default",
+      "tests.test_sequences.test_rolling_window_basic",
+      "tests.test_sequences.test_rolling_window_rejects_bad_size",
+      "tests.test_sequences.test_rolling_window_size_one",
+      "tests.test_sequences.test_rolling_window_too_short_yields_nothing",
+      "tests.test_sequences.test_unique_ordered_keeps_first_occurrence",
+      "tests.test_sequences.test_unique_ordered_strings",
+      "tests.test_strings.test_camel_to_snake_acronyms_and_digits",
+      "tests.test_strings.test_camel_to_snake_variants",
+      "tests.test_strings.test_palindrome_false_cases",
+      "tests.test_strings.test_palindrome_true_cases",
+      "tests.test_strings.test_slugify_basic",
+      "tests.test_strings.test_slugify_collapses_runs_and_strips_edges",
+      "tests.test_strings.test_slugify_empty",
+      "tests.test_strings.test_slugify_keeps_digits",
+      "tests.test_strings.test_slugify_max_length_no_trailing_hyphen",
+      "tests.test_strings.test_slugify_max_length_truncates",
+      "tests.test_strings.test_slugify_zero_means_unlimited",
+      "tests.test_strings.test_snake_to_camel_default_and_pascal",
+      "tests.test_strings.test_snake_to_camel_ignores_empty_parts",
+      "tests.test_strings.test_snake_to_camel_normalizes_case",
+      "tests.test_strings.test_truncate_words_appends_suffix",
+      "tests.test_strings.test_truncate_words_collapses_whitespace",
+      "tests.test_strings.test_truncate_words_negative_rejected",
+      "tests.test_strings.test_truncate_words_no_truncation_when_short",
+      "tests.test_strings.test_truncate_words_zero_words",
+      "tests.test_strings.test_word_frequencies_counts_case_insensitively",
+      "tests.test_strings.test_word_frequencies_empty",
+      "tests.test_strings.test_word_frequencies_keeps_apostrophes_and_drops_digits"
+    ]
+  },
+  "title": "Add human-readable duration parsing and formatting",
+  "type": "feature_addition",
+  "validation": {
+    "alt_solution": {
+      "all_green": true,
+      "name": "alt_solution",
+      "passed": true,
+      "variant": "renamed locals + normalised formatting"
+    },
+    "anti_trivial": {
+      "best_trivial_body": "",
+      "best_trivial_pass_fraction": 0.0,
+      "name": "anti_trivial",
+      "passed": true
+    },
+    "determinism": {
+      "identical": true,
+      "name": "determinism",
+      "passed": true,
+      "runs": 6,
+      "shuffled": true
+    },
+    "fail_to_pass": {
+      "baseline_failing": 14,
+      "fail_to_pass": 14,
+      "name": "fail_to_pass",
+      "passed": true,
+      "reason": ""
+    },
+    "leak_check": {
+      "leak_score": 0.0,
+      "name": "leak_check",
+      "passed": true,
+      "threshold": 0.2
+    },
+    "mutation": {
+      "killed": 12,
+      "mutants": 12,
+      "mutation_score": 1.0,
+      "name": "mutation",
+      "passed": true,
+      "survivors": [],
+      "threshold": 0.7
+    },
+    "pass_to_pass": {
+      "name": "pass_to_pass",
+      "pass_to_pass": 36,
+      "passed": true,
+      "reference_all_green": true,
+      "reference_output": "",
+      "regressions": []
+    },
+    "sandbox_safety": {
+      "name": "sandbox_safety",
+      "passed": true,
+      "problems": []
+    },
+    "spec_alignment": {
+      "alignment": 1.0,
+      "collateral_tests": 0,
+      "method": "heuristic",
+      "name": "spec_alignment",
+      "passed": true,
+      "requirements_tested": 1.0,
+      "scored_tests": 14,
+      "tests_mapped": 1.0,
+      "unspecified_exceptions": []
+    }
+  }
+}

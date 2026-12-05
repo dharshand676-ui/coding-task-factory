@@ -1,0 +1,16 @@
+--- a/textkit/strings.py
++++ b/textkit/strings.py
+@@ -26,7 +26,12 @@
+ 
+ def truncate_words(text: str, max_words: int, suffix: str = "...") -> str:
+     """Keep at most max_words words, collapsing whitespace, and append the suffix only when words were dropped."""
+-    raise NotImplementedError("TODO: implement truncate_words")
++    if max_words < 0:
++        raise ValueError("max_words must not be negative")
++    words = text.split()
++    if len(words) <= max_words:
++        return " ".join(words)
++    return " ".join(words[:max_words]) + suffix
+ 
+ 
+ def is_palindrome(text: str) -> bool:

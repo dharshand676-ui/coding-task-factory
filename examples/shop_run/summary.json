@@ -1,0 +1,374 @@
+{
+  "by_difficulty": {
+    "easy": 5,
+    "hard": 1,
+    "medium": 8
+  },
+  "by_type": {
+    "bug_injection": 5,
+    "feature_addition": 1,
+    "feature_removal": 8
+  },
+  "counts": {
+    "accepted": 14,
+    "planned": 15,
+    "rejected": 1,
+    "unbuildable": 0,
+    "validated": 15
+  },
+  "distinct_files": 6,
+  "diversity_score": 0.773,
+  "flaky_rate_accepted": 0.0,
+  "funnel": [
+    [
+      "planned",
+      15
+    ],
+    [
+      "buildable",
+      15
+    ],
+    [
+      "sandbox_safety",
+      15
+    ],
+    [
+      "fail_to_pass",
+      15
+    ],
+    [
+      "pass_to_pass",
+      15
+    ],
+    [
+      "determinism",
+      15
+    ],
+    [
+      "leak_check",
+      15
+    ],
+    [
+      "spec_alignment",
+      15
+    ],
+    [
+      "anti_trivial",
+      15
+    ],
+    [
+      "alt_solution",
+      15
+    ],
+    [
+      "mutation",
+      14
+    ]
+  ],
+  "llm": false,
+  "manifest_hash": "8cf5c29ed5f79470",
+  "mean_mutation_score": 0.945,
+  "rejected": [
+    {
+      "gate": "mutation",
+      "label": "bug:format_price",
+      "type": "bug_injection",
+      "why": "mutation score 0.625 < 0.7 (5/8 killed); e.g. survivor ['format_price: integer constant: `0`']"
+    }
+  ],
+  "repo": "shop",
+  "repo_hash": "a4de32c2",
+  "scatter": [
+    {
+      "id": "shop-add-discountregistry-register-0c42c1",
+      "type": "feature_addition",
+      "x": 0.0,
+      "y": 0.936
+    },
+    {
+      "id": "shop-rm-calculate-tax-1a0aea",
+      "type": "feature_removal",
+      "x": 0.859,
+      "y": 0.842
+    },
+    {
+      "id": "shop-rm-order-summary-eeadd9",
+      "type": "feature_removal",
+      "x": 0.881,
+      "y": 0.758
+    },
+    {
+      "id": "shop-rm-cart-add-751598",
+      "type": "feature_removal",
+      "x": 0.905,
+      "y": 0.7
+    },
+    {
+      "id": "shop-rm-loyalty-points-e49994",
+      "type": "feature_removal",
+      "x": 0.884,
+      "y": 0.868
+    },
+    {
+      "id": "shop-rm-inventory-release-3ae106",
+      "type": "feature_removal",
+      "x": 0.899,
+      "y": 0.903
+    },
+    {
+      "id": "shop-rm-validate-postal-code-0d9201",
+      "type": "feature_removal",
+      "x": 0.899,
+      "y": 0.867
+    },
+    {
+      "id": "shop-rm-cart-remove-4b4fdf",
+      "type": "feature_removal",
+      "x": 0.936,
+      "y": 0.0
+    },
+    {
+      "id": "shop-rm-luhn-check-250f9d",
+      "type": "feature_removal",
+      "x": 0.914,
+      "y": 0.75
+    },
+    {
+      "id": "shop-bug-shipping-cost-9cfb65",
+      "type": "bug_injection",
+      "x": 0.881,
+      "y": 0.921
+    },
+    {
+      "id": "shop-bug-inventory-add-stock-b52322",
+      "type": "bug_injection",
+      "x": 0.901,
+      "y": 0.909
+    },
+    {
+      "id": "shop-bug-inventory-reserve-e5aeed",
+      "type": "bug_injection",
+      "x": 0.892,
+      "y": 0.946
+    },
+    {
+      "id": "shop-bug-bulk-discount-f00034",
+      "type": "bug_injection",
+      "x": 0.864,
+      "y": 0.886
+    },
+    {
+      "id": "shop-bug-apply-percentage-da659c",
+      "type": "bug_injection",
+      "x": 0.821,
+      "y": 0.886
+    }
+  ],
+  "seconds": 105.9,
+  "seed": 1337,
+  "tasks": [
+    {
+      "alignment": 1.0,
+      "content_hash": "0c42c1663d5e719c",
+      "difficulty": "hard",
+      "difficulty_score": 0.985,
+      "f2p": 18,
+      "file": "shop/discounts.py",
+      "hidden": 13,
+      "id": "shop-add-discountregistry-register-0c42c1",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "DiscountRegistry.register",
+      "type": "feature_addition"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "1a0aea0560dc3e9d",
+      "difficulty": "medium",
+      "difficulty_score": 0.321,
+      "f2p": 11,
+      "file": "shop/pricing.py",
+      "hidden": 5,
+      "id": "shop-rm-calculate-tax-1a0aea",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "calculate_tax",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "eeadd9528befb3d3",
+      "difficulty": "medium",
+      "difficulty_score": 0.342,
+      "f2p": 6,
+      "file": "shop/orders.py",
+      "hidden": 3,
+      "id": "shop-rm-order-summary-eeadd9",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "order_summary",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "751598c215509b1d",
+      "difficulty": "medium",
+      "difficulty_score": 0.337,
+      "f2p": 12,
+      "file": "shop/models.py",
+      "hidden": 6,
+      "id": "shop-rm-cart-add-751598",
+      "leak": 0.0,
+      "mutation": 0.857,
+      "target": "Cart.add",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "e49994b1e0576997",
+      "difficulty": "easy",
+      "difficulty_score": 0.164,
+      "f2p": 3,
+      "file": "shop/pricing.py",
+      "hidden": 1,
+      "id": "shop-rm-loyalty-points-e49994",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "loyalty_points",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "3ae1060992e5e40b",
+      "difficulty": "easy",
+      "difficulty_score": 0.199,
+      "f2p": 4,
+      "file": "shop/inventory.py",
+      "hidden": 2,
+      "id": "shop-rm-inventory-release-3ae106",
+      "leak": 0.0,
+      "mutation": 0.714,
+      "target": "Inventory.release",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "0d92019629447016",
+      "difficulty": "easy",
+      "difficulty_score": 0.244,
+      "f2p": 4,
+      "file": "shop/validation.py",
+      "hidden": 2,
+      "id": "shop-rm-validate-postal-code-0d9201",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "validate_postal_code",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "4b4fdf1f032c0cb8",
+      "difficulty": "easy",
+      "difficulty_score": 0.121,
+      "f2p": 2,
+      "file": "shop/models.py",
+      "hidden": 1,
+      "id": "shop-rm-cart-remove-4b4fdf",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "Cart.remove",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "250f9d473a5b0313",
+      "difficulty": "medium",
+      "difficulty_score": 0.393,
+      "f2p": 4,
+      "file": "shop/validation.py",
+      "hidden": 2,
+      "id": "shop-rm-luhn-check-250f9d",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "luhn_check",
+      "type": "feature_removal"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "9cfb6539f97edbbb",
+      "difficulty": "medium",
+      "difficulty_score": 0.409,
+      "f2p": 1,
+      "file": "shop/pricing.py",
+      "hidden": 0,
+      "id": "shop-bug-shipping-cost-9cfb65",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "shipping_cost",
+      "type": "bug_injection"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "b5232213aeb2e71a",
+      "difficulty": "medium",
+      "difficulty_score": 0.281,
+      "f2p": 7,
+      "file": "shop/inventory.py",
+      "hidden": 3,
+      "id": "shop-bug-inventory-add-stock-b52322",
+      "leak": 0.031,
+      "mutation": 0.8,
+      "target": "Inventory.add_stock",
+      "type": "bug_injection"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "e5aeed0f633b4545",
+      "difficulty": "easy",
+      "difficulty_score": 0.251,
+      "f2p": 1,
+      "file": "shop/inventory.py",
+      "hidden": 0,
+      "id": "shop-bug-inventory-reserve-e5aeed",
+      "leak": 0.0,
+      "mutation": 0.857,
+      "target": "Inventory.reserve",
+      "type": "bug_injection"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "f000344fa54bff8e",
+      "difficulty": "medium",
+      "difficulty_score": 0.365,
+      "f2p": 4,
+      "file": "shop/pricing.py",
+      "hidden": 2,
+      "id": "shop-bug-bulk-discount-f00034",
+      "leak": 0.07,
+      "mutation": 1.0,
+      "target": "bulk_discount",
+      "type": "bug_injection"
+    },
+    {
+      "alignment": 1.0,
+      "content_hash": "da659ce27838a91b",
+      "difficulty": "medium",
+      "difficulty_score": 0.324,
+      "f2p": 6,
+      "file": "shop/pricing.py",
+      "hidden": 3,
+      "id": "shop-bug-apply-percentage-da659c",
+      "leak": 0.0,
+      "mutation": 1.0,
+      "target": "apply_percentage",
+      "type": "bug_injection"
+    }
+  ],
+  "thresholds": {
+    "alignment": 0.6,
+    "determinism_runs": 5,
+    "leak": 0.2,
+    "mutants": 12,
+    "mutation": 0.7
+  }
+}

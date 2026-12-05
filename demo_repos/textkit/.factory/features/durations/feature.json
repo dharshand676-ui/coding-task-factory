@@ -1,0 +1,13 @@
+{
+  "id": "duration-parsing",
+  "title": "Add human-readable duration parsing and formatting",
+  "summary": "Add a `textkit/durations.py` module with `parse_duration` (text such as `1h30m` to seconds) and `format_duration` (seconds back to compact text).",
+  "requirements": [
+    "`parse_duration(text)` supports the units `d` (86400 s), `h` (3600 s), `m` (60 s) and `s` (1 s), in any order, case-insensitive, with optional whitespace between parts, e.g. `1h 30m` is 5400.",
+    "`parse_duration` raises `ValueError` for an empty or blank string, for text that is not made only of number+unit parts (including a bare number), and for a unit that appears more than once.",
+    "`format_duration(seconds)` returns the compact form using the largest units first, such as `1h30m` or `2d4s`, omitting zero-valued units.",
+    "`format_duration(0)` returns `0s` and a negative number of seconds raises `ValueError`."
+  ],
+  "interface": "def parse_duration(text: str) -> int\ndef format_duration(seconds: int) -> str",
+  "targets": [{"file": "textkit/durations.py", "qualnames": ["parse_duration", "format_duration"]}]
+}

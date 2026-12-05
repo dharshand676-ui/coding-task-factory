@@ -1,0 +1,185 @@
+{
+  "content_hash": "f000344fa54bff8e",
+  "difficulty": {
+    "features": {
+      "complexity": 4,
+      "loc": 10,
+      "mutation_sites": 15,
+      "n_tests": 4
+    },
+    "label": "medium",
+    "score": 0.365
+  },
+  "evaluator_notes": {
+    "injected_bug": "bulk_discount: condition negation: `quantity < 1`"
+  },
+  "hidden_test_files": [
+    "tests/test_pricing.py"
+  ],
+  "interface": "def bulk_discount(quantity: int, unit_price_cents: int) -> int",
+  "reference_files": [
+    "shop/pricing.py"
+  ],
+  "repo": "shop",
+  "repo_snapshot": "a4de32c2",
+  "requirements": [
+    "Return the total price for quantity units, giving 10% off for 10 or more units and 20% off for 50 or more.",
+    "Raise `ValueError` for invalid input, as described above."
+  ],
+  "schema_version": 1,
+  "seed": 1337,
+  "targets": [
+    {
+      "file": "shop/pricing.py",
+      "qualnames": [
+        "bulk_discount"
+      ]
+    }
+  ],
+  "task_id": "shop-bug-bulk-discount-f00034",
+  "tests": {
+    "fail_to_pass_hidden": [
+      "tests.test_pricing.test_bulk_no_discount_below_ten",
+      "tests.test_pricing.test_bulk_rejects_zero_quantity"
+    ],
+    "fail_to_pass_visible": [
+      "tests.test_pricing.test_bulk_ten_percent_tier",
+      "tests.test_pricing.test_bulk_twenty_percent_tier"
+    ],
+    "pass_to_pass": [
+      "tests.test_inventory.test_add_stock_accumulates",
+      "tests.test_inventory.test_add_stock_rejects_non_positive",
+      "tests.test_inventory.test_available_unknown_sku_is_zero",
+      "tests.test_inventory.test_low_stock_accounts_for_reservations",
+      "tests.test_inventory.test_low_stock_sorted_and_inclusive",
+      "tests.test_inventory.test_release_all_reserved_is_allowed",
+      "tests.test_inventory.test_release_more_than_reserved_rejected",
+      "tests.test_inventory.test_release_rejects_non_positive",
+      "tests.test_inventory.test_release_restores_availability",
+      "tests.test_inventory.test_reserve_exact_stock_is_allowed",
+      "tests.test_inventory.test_reserve_more_than_available_raises_out_of_stock",
+      "tests.test_inventory.test_reserve_reduces_available",
+      "tests.test_inventory.test_reserve_rejects_non_positive",
+      "tests.test_models.test_cart_add_keeps_distinct_skus_separate",
+      "tests.test_models.test_cart_add_merges_same_sku",
+      "tests.test_models.test_cart_add_rejects_non_positive_quantity",
+      "tests.test_models.test_cart_remove_existing_line",
+      "tests.test_models.test_cart_remove_missing_line_returns_false",
+      "tests.test_models.test_cart_subtotal_cents",
+      "tests.test_models.test_cart_total_quantity",
+      "tests.test_orders.test_empty_cart_costs_nothing",
+      "tests.test_orders.test_express_never_free",
+      "tests.test_orders.test_order_above_threshold_ships_free",
+      "tests.test_orders.test_small_order_pays_shipping",
+      "tests.test_orders.test_tax_applied_on_subtotal_only",
+      "tests.test_orders.test_total_is_sum_of_parts",
+      "tests.test_pricing.test_format_price_basic",
+      "tests.test_pricing.test_free_shipping_custom_threshold",
+      "tests.test_pricing.test_free_shipping_threshold",
+      "tests.test_pricing.test_loyalty_tier_multipliers",
+      "tests.test_pricing.test_loyalty_unknown_tier_rejected",
+      "tests.test_pricing.test_loyalty_uses_whole_currency_units",
+      "tests.test_pricing.test_percentage_basic",
+      "tests.test_pricing.test_percentage_boundaries_are_valid",
+      "tests.test_pricing.test_percentage_rejects_out_of_range",
+      "tests.test_pricing.test_percentage_rounds_half_up",
+      "tests.test_pricing.test_percentage_zero_and_full",
+      "tests.test_pricing.test_shipping_express_doubles",
+      "tests.test_pricing.test_shipping_heavy_parcels_pay_per_started_kg",
+      "tests.test_pricing.test_shipping_rejects_non_positive_weight",
+      "tests.test_pricing.test_shipping_weight_tiers",
+      "tests.test_pricing.test_tax_added_on_top",
+      "tests.test_pricing.test_tax_inclusive_extracts_tax",
+      "tests.test_pricing.test_tax_inclusive_rounding",
+      "tests.test_pricing.test_tax_negative_rate_rejected",
+      "tests.test_pricing.test_tax_rounds_half_up",
+      "tests.test_pricing.test_tax_zero_rate",
+      "tests.test_validation.test_email_accepts_valid[a@b.co]",
+      "tests.test_validation.test_email_accepts_valid[john.doe+tag@example.com]",
+      "tests.test_validation.test_email_accepts_valid[x_y@sub.domain.org]",
+      "tests.test_validation.test_email_rejects_invalid[@b.com]",
+      "tests.test_validation.test_email_rejects_invalid[]",
+      "tests.test_validation.test_email_rejects_invalid[a b@c.com]",
+      "tests.test_validation.test_email_rejects_invalid[a@.com]",
+      "tests.test_validation.test_email_rejects_invalid[a@b.c]",
+      "tests.test_validation.test_email_rejects_invalid[a@b]",
+      "tests.test_validation.test_email_rejects_invalid[plain]",
+      "tests.test_validation.test_luhn_invalid_numbers",
+      "tests.test_validation.test_luhn_rejects_non_digits_and_short_input",
+      "tests.test_validation.test_luhn_two_digit_edge",
+      "tests.test_validation.test_luhn_valid_numbers",
+      "tests.test_validation.test_postal_gb_case_insensitive",
+      "tests.test_validation.test_postal_india",
+      "tests.test_validation.test_postal_unsupported_country",
+      "tests.test_validation.test_postal_us"
+    ]
+  },
+  "title": "Fix the bug in `bulk_discount`",
+  "type": "bug_injection",
+  "validation": {
+    "alt_solution": {
+      "all_green": true,
+      "name": "alt_solution",
+      "passed": true,
+      "variant": "renamed locals + normalised formatting"
+    },
+    "anti_trivial": {
+      "name": "anti_trivial",
+      "passed": true,
+      "skipped": "bug-fix tasks start from working code"
+    },
+    "determinism": {
+      "identical": true,
+      "name": "determinism",
+      "passed": true,
+      "runs": 6,
+      "shuffled": true
+    },
+    "fail_to_pass": {
+      "baseline_failing": 4,
+      "fail_to_pass": 4,
+      "name": "fail_to_pass",
+      "passed": true,
+      "reason": ""
+    },
+    "leak_check": {
+      "leak_score": 0.07,
+      "name": "leak_check",
+      "passed": true,
+      "threshold": 0.2
+    },
+    "mutation": {
+      "killed": 12,
+      "mutants": 12,
+      "mutation_score": 1.0,
+      "name": "mutation",
+      "passed": true,
+      "survivors": [],
+      "threshold": 0.7
+    },
+    "pass_to_pass": {
+      "name": "pass_to_pass",
+      "pass_to_pass": 65,
+      "passed": true,
+      "reference_all_green": true,
+      "reference_output": "",
+      "regressions": []
+    },
+    "sandbox_safety": {
+      "name": "sandbox_safety",
+      "passed": true,
+      "problems": []
+    },
+    "spec_alignment": {
+      "alignment": 1.0,
+      "collateral_tests": 0,
+      "method": "heuristic",
+      "name": "spec_alignment",
+      "passed": true,
+      "requirements_tested": 1.0,
+      "scored_tests": 4,
+      "tests_mapped": 1.0,
+      "unspecified_exceptions": []
+    }
+  }
+}

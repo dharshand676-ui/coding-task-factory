@@ -1,0 +1,15 @@
+{
+  "id": "discount-codes",
+  "title": "Add discount codes to the shop",
+  "summary": "The shop needs promotional discount codes. Add a `shop/discounts.py` module with a `DiscountRegistry` that stores codes and applies them to a cart subtotal. The `DiscountCode` dataclass and `DiscountError` exception already exist in the module; implement the `DiscountRegistry` methods.",
+  "requirements": [
+    "Codes are case-insensitive and surrounding whitespace is ignored, both when registering and when applying.",
+    "`register(discount)` must raise `ValueError` for an empty code, for a duplicate code, for a code that defines both or neither of `percent` and `fixed_cents`, and for a `percent` above 100.",
+    "`apply(code, subtotal_cents, today)` returns the discounted subtotal in cents and never returns less than 0.",
+    "Percentage codes reduce the subtotal using `shop.pricing.apply_percentage`; fixed codes subtract `fixed_cents`.",
+    "`apply` must raise `DiscountError` for an unknown code, an expired code (a code is still valid on its `expires_on` date), a subtotal below `min_subtotal_cents`, and a code whose `max_uses` has been reached.",
+    "Each successful `apply` increments the usage counter reported by `uses(code)`; failed applications must not change it, and unknown codes have 0 uses."
+  ],
+  "interface": "class DiscountRegistry:\n    def register(self, discount: DiscountCode) -> None\n    def apply(self, code: str, subtotal_cents: int, today: datetime.date) -> int\n    def uses(self, code: str) -> int",
+  "targets": [{"file": "shop/discounts.py", "qualnames": ["DiscountRegistry.register", "DiscountRegistry.apply", "DiscountRegistry.uses"]}]
+}

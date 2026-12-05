@@ -1,0 +1,17 @@
+--- a/textkit/sequences.py
++++ b/textkit/sequences.py
+@@ -18,7 +18,13 @@
+ 
+ def unique_ordered(items):
+     """Return the items with duplicates removed, keeping the first occurrence order."""
+-    raise NotImplementedError("TODO: implement unique_ordered")
++    seen = set()
++    out = []
++    for item in items:
++        if item not in seen:
++            seen.add(item)
++            out.append(item)
++    return out
+ 
+ 
+ def rolling_window(seq, size):

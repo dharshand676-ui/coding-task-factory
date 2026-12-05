@@ -1,0 +1,11 @@
+--- a/shop/inventory.py
++++ b/shop/inventory.py
+@@ -27,7 +27,7 @@
+ 
+     def release(self, sku, qty):
+         """Release previously reserved units; releasing more than reserved raises ValueError."""
+-        if not qty <= 0:
++        if qty <= 0:
+             raise ValueError('qty must be positive')
+         if qty > self._reserved.get(sku, 0):
+             raise ValueError('cannot release more than reserved')

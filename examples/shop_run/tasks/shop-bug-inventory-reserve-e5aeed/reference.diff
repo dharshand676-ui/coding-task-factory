@@ -1,0 +1,11 @@
+--- a/shop/inventory.py
++++ b/shop/inventory.py
+@@ -19,7 +19,7 @@
+ 
+     def reserve(self, sku, qty):
+         """Reserve qty units of a SKU, raising OutOfStock when not enough units are available."""
+-        if qty < 0:
++        if qty <= 0:
+             raise ValueError('qty must be positive')
+         if qty > self.available(sku):
+             raise OutOfStock(sku)

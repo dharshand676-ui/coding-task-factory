@@ -1,0 +1,15 @@
+--- a/shop/inventory.py
++++ b/shop/inventory.py
+@@ -27,7 +27,11 @@
+ 
+     def release(self, sku, qty):
+         """Release previously reserved units; releasing more than reserved raises ValueError."""
+-        raise NotImplementedError("TODO: implement Inventory.release")
++        if qty <= 0:
++            raise ValueError("qty must be positive")
++        if qty > self._reserved.get(sku, 0):
++            raise ValueError("cannot release more than reserved")
++        self._reserved[sku] -= qty
+ 
+     def low_stock(self, threshold=5):
+         """Return the sorted SKUs whose available units are at or below the threshold."""

@@ -1,0 +1,76 @@
+{
+  "failed_gate": "mutation",
+  "gates": [
+    {
+      "name": "sandbox_safety",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "baseline_failing": 4,
+      "fail_to_pass": 4,
+      "name": "fail_to_pass",
+      "passed": true,
+      "reason": ""
+    },
+    {
+      "name": "pass_to_pass",
+      "pass_to_pass": 32,
+      "passed": true,
+      "reference_all_green": true,
+      "reference_output": "",
+      "regressions": []
+    },
+    {
+      "identical": true,
+      "name": "determinism",
+      "passed": true,
+      "runs": 6,
+      "shuffled": true
+    },
+    {
+      "leak_score": 0.024,
+      "name": "leak_check",
+      "passed": true,
+      "threshold": 0.2
+    },
+    {
+      "alignment": 1.0,
+      "collateral_tests": 0,
+      "method": "heuristic",
+      "name": "spec_alignment",
+      "passed": true,
+      "requirements_tested": 1.0,
+      "scored_tests": 4,
+      "tests_mapped": 1.0,
+      "unspecified_exceptions": []
+    },
+    {
+      "best_trivial_body": "",
+      "best_trivial_pass_fraction": 0.0,
+      "name": "anti_trivial",
+      "passed": true
+    },
+    {
+      "all_green": true,
+      "name": "alt_solution",
+      "passed": true,
+      "variant": "renamed locals + normalised formatting"
+    },
+    {
+      "killed": 4,
+      "mutants": 6,
+      "mutation_score": 0.667,
+      "name": "mutation",
+      "passed": false,
+      "survivors": [
+        "chunk: integer constant: `0`",
+        "chunk: comparison: `size <= 0`"
+      ],
+      "threshold": 0.7
+    }
+  ],
+  "injected_bug": null,
+  "label": "rm:chunk",
+  "type": "feature_removal"
+}

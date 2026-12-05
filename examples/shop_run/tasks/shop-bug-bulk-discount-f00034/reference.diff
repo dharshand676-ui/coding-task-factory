@@ -1,0 +1,11 @@
+--- a/shop/pricing.py
++++ b/shop/pricing.py
+@@ -33,7 +33,7 @@
+ 
+ def bulk_discount(quantity: int, unit_price_cents: int) -> int:
+     """Return the total price for quantity units, giving 10% off for 10 or more units and 20% off for 50 or more."""
+-    if not quantity < 1:
++    if quantity < 1:
+         raise ValueError('quantity must be at least 1')
+     total = quantity * unit_price_cents
+     if quantity >= 50:

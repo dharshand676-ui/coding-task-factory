@@ -1,0 +1,13 @@
+--- a/shop/models.py
++++ b/shop/models.py
+@@ -31,7 +31,9 @@
+ 
+     def remove(self, sku):
+         """Remove the line with the given SKU and return True if a line was removed."""
+-        raise NotImplementedError("TODO: implement Cart.remove")
++        before = len(self.items)
++        self.items = [i for i in self.items if i.product.sku != sku]
++        return len(self.items) != before
+ 
+     def total_quantity(self):
+         """Return the total number of units across all cart lines."""

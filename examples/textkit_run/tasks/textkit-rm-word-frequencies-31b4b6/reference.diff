@@ -1,0 +1,11 @@
+--- a/textkit/strings.py
++++ b/textkit/strings.py
+@@ -42,4 +42,7 @@
+ 
+ def word_frequencies(text: str) -> dict:
+     """Count lowercase words (letters and apostrophes only) and return a dict from word to count."""
+-    raise NotImplementedError("TODO: implement word_frequencies")
++    counts = {}
++    for word in re.findall(r"[a-z']+", text.lower()):
++        counts[word] = counts.get(word, 0) + 1
++    return counts

@@ -1,0 +1,11 @@
+--- a/shop/pricing.py
++++ b/shop/pricing.py
+@@ -18,7 +18,7 @@
+ 
+ def shipping_cost(weight_kg: float, express: bool=False) -> int:
+     """Return the shipping cost in cents: up to 1kg costs 500, up to 5kg costs 900, heavier parcels cost 900 plus 150 per started kg above 5. Express shipping doubles the price."""
+-    if weight_kg < 0:
++    if weight_kg <= 0:
+         raise ValueError('weight must be positive')
+     if weight_kg <= 1:
+         cost = 500

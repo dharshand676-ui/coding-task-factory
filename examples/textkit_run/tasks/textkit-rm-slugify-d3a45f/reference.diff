@@ -1,0 +1,14 @@
+--- a/textkit/strings.py
++++ b/textkit/strings.py
+@@ -3,7 +3,10 @@
+ 
+ def slugify(text: str, max_length: int = 0) -> str:
+     """Lowercase text, replace runs of non-alphanumeric characters with a single hyphen, strip leading and trailing hyphens, and truncate to max_length (0 means unlimited) without leaving a trailing hyphen."""
+-    raise NotImplementedError("TODO: implement slugify")
++    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
++    if max_length > 0:
++        slug = slug[:max_length].rstrip("-")
++    return slug
+ 
+ 
+ def camel_to_snake(name: str) -> str:

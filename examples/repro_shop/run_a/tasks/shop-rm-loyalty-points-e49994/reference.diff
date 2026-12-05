@@ -1,0 +1,14 @@
+--- a/shop/pricing.py
++++ b/shop/pricing.py
+@@ -49,7 +49,10 @@
+ 
+ def loyalty_points(total_cents: int, tier: str) -> int:
+     """Return loyalty points earned: one point per whole currency unit spent, multiplied by 1 for bronze, 2 for silver and 3 for gold."""
+-    raise NotImplementedError("TODO: implement loyalty_points")
++    multipliers = {"bronze": 1, "silver": 2, "gold": 3}
++    if tier not in multipliers:
++        raise ValueError("unknown tier")
++    return (total_cents // 100) * multipliers[tier]
+ 
+ 
+ def is_free_shipping(subtotal_cents: int, threshold_cents: int = 5000) -> bool:

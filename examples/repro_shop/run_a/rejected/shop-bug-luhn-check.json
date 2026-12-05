@@ -1,0 +1,20 @@
+{
+  "failed_gate": "fail_to_pass",
+  "gates": [
+    {
+      "name": "sandbox_safety",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "baseline_failing": 0,
+      "fail_to_pass": 0,
+      "name": "fail_to_pass",
+      "passed": false,
+      "reason": "no test distinguishes baseline from reference"
+    }
+  ],
+  "injected_bug": "luhn_check: comparison: `digit > 9`",
+  "label": "bug:luhn_check",
+  "type": "bug_injection"
+}

@@ -1,0 +1,10 @@
+{
+  "seed": 1337,
+  "run_a": "eefebd21a5633ec9",
+  "run_b": "eefebd21a5633ec9",
+  "run_c": "f721d8c7b74cb2ac",
+  "same_seed_identical": true,
+  "different_seed_differs": true,
+  "tasks_in_common_a_c": 1,
+  "tasks_a": 7
+}

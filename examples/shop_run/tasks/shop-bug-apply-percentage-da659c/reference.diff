@@ -1,0 +1,11 @@
+--- a/shop/pricing.py
++++ b/shop/pricing.py
+@@ -5,7 +5,7 @@
+     if percent < 0 or percent > 100:
+         raise ValueError('percent must be between 0 and 100')
+     discount = amount_cents * percent / 100
+-    return None
++    return amount_cents - int(discount + 0.5)
+ 
+ def calculate_tax(amount_cents: int, rate: float, inclusive: bool=False) -> int:
+     """Return the tax in cents for an amount. If inclusive, the amount already contains tax and the tax part is extracted; otherwise tax is added on top. Rounded half up."""

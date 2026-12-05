@@ -1,0 +1,76 @@
+{
+  "failed_gate": "mutation",
+  "gates": [
+    {
+      "name": "sandbox_safety",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "baseline_failing": 1,
+      "fail_to_pass": 1,
+      "name": "fail_to_pass",
+      "passed": true,
+      "reason": ""
+    },
+    {
+      "name": "pass_to_pass",
+      "pass_to_pass": 68,
+      "passed": true,
+      "reference_all_green": true,
+      "reference_output": "",
+      "regressions": []
+    },
+    {
+      "identical": true,
+      "name": "determinism",
+      "passed": true,
+      "runs": 6,
+      "shuffled": true
+    },
+    {
+      "leak_score": 0.0,
+      "name": "leak_check",
+      "passed": true,
+      "threshold": 0.2
+    },
+    {
+      "alignment": 1.0,
+      "collateral_tests": 0,
+      "method": "heuristic",
+      "name": "spec_alignment",
+      "passed": true,
+      "requirements_tested": 1.0,
+      "scored_tests": 1,
+      "tests_mapped": 1.0,
+      "unspecified_exceptions": []
+    },
+    {
+      "name": "anti_trivial",
+      "passed": true,
+      "skipped": "bug-fix tasks start from working code"
+    },
+    {
+      "all_green": true,
+      "name": "alt_solution",
+      "passed": true,
+      "variant": "renamed locals + normalised formatting"
+    },
+    {
+      "killed": 5,
+      "mutants": 8,
+      "mutation_score": 0.625,
+      "name": "mutation",
+      "passed": false,
+      "survivors": [
+        "format_price: integer constant: `0`",
+        "format_price: comparison: `cents < 0`",
+        "format_price: integer constant: `100`"
+      ],
+      "threshold": 0.7
+    }
+  ],
+  "injected_bug": "format_price: integer constant: `100`",
+  "label": "bug:format_price",
+  "type": "bug_injection"
+}

@@ -1,0 +1,22 @@
+--- a/shop/validation.py
++++ b/shop/validation.py
+@@ -10,7 +10,18 @@
+ 
+ def luhn_check(number: str) -> bool:
+     """Return True if a card number passes the Luhn checksum; spaces are ignored and non-digits are invalid."""
+-    raise NotImplementedError("TODO: implement luhn_check")
++    cleaned = number.replace(" ", "")
++    if len(cleaned) < 2 or not cleaned.isdigit():
++        return False
++    total = 0
++    for idx, ch in enumerate(reversed(cleaned)):
++        digit = int(ch)
++        if idx % 2 == 1:
++            digit *= 2
++            if digit > 9:
++                digit -= 9
++        total += digit
++    return total % 10 == 0
+ 
+ 
+ def validate_postal_code(code: str, country: str) -> bool:

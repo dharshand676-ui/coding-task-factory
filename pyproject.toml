@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskfactory"
+version = "1.0.0"
+description = "Coding Task Factory: generate, validate and package verified, repeatable coding tasks"
+requires-python = ">=3.9"
+dependencies = ["pytest>=7"]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40"]
+
+[project.scripts]
+taskfactory = "taskfactory.cli:main"
+
+[tool.setuptools]
+packages = ["taskfactory"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

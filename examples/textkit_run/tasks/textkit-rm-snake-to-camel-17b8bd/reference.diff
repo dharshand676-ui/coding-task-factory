@@ -1,0 +1,15 @@
+--- a/textkit/strings.py
++++ b/textkit/strings.py
+@@ -17,7 +17,11 @@
+ 
+ def snake_to_camel(name: str, upper_first: bool = False) -> str:
+     """Convert snake_case to camelCase, or PascalCase when upper_first is set; empty parts are ignored."""
+-    raise NotImplementedError("TODO: implement snake_to_camel")
++    parts = [p for p in name.split("_") if p]
++    if not parts:
++        return ""
++    head = parts[0].capitalize() if upper_first else parts[0].lower()
++    return head + "".join(p.capitalize() for p in parts[1:])
+ 
+ 
+ def truncate_words(text: str, max_words: int, suffix: str = "...") -> str:

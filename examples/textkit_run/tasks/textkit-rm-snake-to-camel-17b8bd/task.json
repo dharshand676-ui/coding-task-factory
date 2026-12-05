@@ -1,0 +1,150 @@
+{
+  "content_hash": "17b8bd2e1c529e81",
+  "difficulty": {
+    "features": {
+      "complexity": 5,
+      "loc": 7,
+      "mutation_sites": 9,
+      "n_tests": 3
+    },
+    "label": "easy",
+    "score": 0.237
+  },
+  "evaluator_notes": {},
+  "hidden_test_files": [
+    "tests/test_strings.py"
+  ],
+  "interface": "def snake_to_camel(name: str, upper_first: bool=False) -> str",
+  "reference_files": [
+    "textkit/strings.py"
+  ],
+  "repo": "textkit",
+  "repo_snapshot": "e3c5f530",
+  "requirements": [
+    "Convert snake_case to camelCase, or PascalCase when upper_first is set; empty parts are ignored."
+  ],
+  "schema_version": 1,
+  "seed": 1337,
+  "targets": [
+    {
+      "file": "textkit/strings.py",
+      "qualnames": [
+        "snake_to_camel"
+      ]
+    }
+  ],
+  "task_id": "textkit-rm-snake-to-camel-17b8bd",
+  "tests": {
+    "fail_to_pass_hidden": [
+      "tests.test_strings.test_snake_to_camel_default_and_pascal"
+    ],
+    "fail_to_pass_visible": [
+      "tests.test_strings.test_snake_to_camel_ignores_empty_parts",
+      "tests.test_strings.test_snake_to_camel_normalizes_case"
+    ],
+    "pass_to_pass": [
+      "tests.test_sequences.test_chunk_even_and_uneven",
+      "tests.test_sequences.test_chunk_larger_than_input_and_empty",
+      "tests.test_sequences.test_chunk_rejects_bad_size",
+      "tests.test_sequences.test_chunk_works_on_strings_and_tuples",
+      "tests.test_sequences.test_flatten_depth_levels",
+      "tests.test_sequences.test_flatten_does_not_split_strings",
+      "tests.test_sequences.test_flatten_negative_depth_is_full",
+      "tests.test_sequences.test_flatten_one_level_by_default",
+      "tests.test_sequences.test_rolling_window_basic",
+      "tests.test_sequences.test_rolling_window_rejects_bad_size",
+      "tests.test_sequences.test_rolling_window_size_one",
+      "tests.test_sequences.test_rolling_window_too_short_yields_nothing",
+      "tests.test_sequences.test_unique_ordered_keeps_first_occurrence",
+      "tests.test_sequences.test_unique_ordered_strings",
+      "tests.test_strings.test_camel_to_snake_acronyms_and_digits",
+      "tests.test_strings.test_camel_to_snake_variants",
+      "tests.test_strings.test_palindrome_false_cases",
+      "tests.test_strings.test_palindrome_true_cases",
+      "tests.test_strings.test_slugify_basic",
+      "tests.test_strings.test_slugify_collapses_runs_and_strips_edges",
+      "tests.test_strings.test_slugify_empty",
+      "tests.test_strings.test_slugify_keeps_digits",
+      "tests.test_strings.test_slugify_max_length_no_trailing_hyphen",
+      "tests.test_strings.test_slugify_max_length_truncates",
+      "tests.test_strings.test_slugify_zero_means_unlimited",
+      "tests.test_strings.test_truncate_words_appends_suffix",
+      "tests.test_strings.test_truncate_words_collapses_whitespace",
+      "tests.test_strings.test_truncate_words_negative_rejected",
+      "tests.test_strings.test_truncate_words_no_truncation_when_short",
+      "tests.test_strings.test_truncate_words_zero_words",
+      "tests.test_strings.test_word_frequencies_counts_case_insensitively",
+      "tests.test_strings.test_word_frequencies_empty",
+      "tests.test_strings.test_word_frequencies_keeps_apostrophes_and_drops_digits"
+    ]
+  },
+  "title": "Implement `snake_to_camel`",
+  "type": "feature_removal",
+  "validation": {
+    "alt_solution": {
+      "all_green": true,
+      "name": "alt_solution",
+      "passed": true,
+      "variant": "renamed locals + normalised formatting"
+    },
+    "anti_trivial": {
+      "best_trivial_body": "",
+      "best_trivial_pass_fraction": 0.0,
+      "name": "anti_trivial",
+      "passed": true
+    },
+    "determinism": {
+      "identical": true,
+      "name": "determinism",
+      "passed": true,
+      "runs": 6,
+      "shuffled": true
+    },
+    "fail_to_pass": {
+      "baseline_failing": 3,
+      "fail_to_pass": 3,
+      "name": "fail_to_pass",
+      "passed": true,
+      "reason": ""
+    },
+    "leak_check": {
+      "leak_score": 0.0,
+      "name": "leak_check",
+      "passed": true,
+      "threshold": 0.2
+    },
+    "mutation": {
+      "killed": 9,
+      "mutants": 9,
+      "mutation_score": 1.0,
+      "name": "mutation",
+      "passed": true,
+      "survivors": [],
+      "threshold": 0.7
+    },
+    "pass_to_pass": {
+      "name": "pass_to_pass",
+      "pass_to_pass": 33,
+      "passed": true,
+      "reference_all_green": true,
+      "reference_output": "",
+      "regressions": []
+    },
+    "sandbox_safety": {
+      "name": "sandbox_safety",
+      "passed": true,
+      "problems": []
+    },
+    "spec_alignment": {
+      "alignment": 1.0,
+      "collateral_tests": 0,
+      "method": "heuristic",
+      "name": "spec_alignment",
+      "passed": true,
+      "requirements_tested": 1.0,
+      "scored_tests": 3,
+      "tests_mapped": 1.0,
+      "unspecified_exceptions": []
+    }
+  }
+}

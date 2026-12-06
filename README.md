@@ -68,7 +68,7 @@ tasks/<id>/ TASK.md  task.json  solver_repo/  hidden_tests/  reference/  referen
 - **Repeatability** (`examples/repro_shop/repro.json`): same seed twice gives identical manifest `eefebd21a5633ec9`; seed+1 gives `f721d8c7b74cb2ac`.
 - **Reliability**: accepted tasks have 0 flaky runs; all re-verify from disk.
 - **Generality**: two repos, same code. **Diversity**: score and map in each `report.html`.
-- Demo video: <ADD YOUR YOUTUBE/DRIVE LINK HERE> (narration script: `DEMO_NARRATION.md`; the video was rendered with `python scripts/make_demo_video.py demo.mp4 --voice`, which needs `pip install kokoro-onnx soundfile` plus the Kokoro model files from the kokoro-onnx GitHub releases; without `--voice` it renders a silent subtitled video)
+- Demo video: https://youtu.be/EHw7A8Ez7vE (narration script: `DEMO_NARRATION.md`; the video was rendered with `python scripts/make_demo_video.py demo.mp4 --voice`, which needs `pip install kokoro-onnx soundfile` plus the Kokoro model files from the kokoro-onnx GitHub releases; without `--voice` it renders a silent subtitled video)
 - 26 self-tests (`pytest`), including tests that each gate rejects the bad task it exists for.
 
 ## Honest limitations
